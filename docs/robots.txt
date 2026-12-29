@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://welloliveiraoficial-cmyk.github.io/Vozly/sitemap.xml
