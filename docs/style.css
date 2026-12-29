@@ -43,3 +43,36 @@ details{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;paddi
 summary{font-weight:700;cursor:pointer}
 footer{max-width:860px;margin:auto;padding:10px 20px 40px;text-align:center;color:#cfc4e8}
 @media(max-width:480px){.qualidades{grid-template-columns:repeat(3,1fr);gap:6px}.q{font-size:14px;padding:12px 2px}}
+
+/* --- Paridade com o app: progresso, preview, histórico, toast --- */
+.progresso{max-width:620px;margin:14px auto;text-align:left;background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:14px 16px}
+.prog-topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prog-etapa{color:#ffd7ea;font-weight:700}
+.prog-pct{font-size:20px;background:linear-gradient(90deg,#ffb347,#ff2e7e,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.progresso .barra{margin:10px 0 6px;max-width:none}
+.prog-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb347,#ff2e7e,#8b3dff);transition:width .18s linear}
+.progresso.erro .prog-fill{background:linear-gradient(90deg,#ff5252,#ff2e7e)}
+.progresso.erro .prog-etapa{color:#ffb3c2}
+.prog-detalhe{color:#bdb1d9}
+.btn-sec{display:block;width:100%;max-width:620px;margin:0 auto 6px;background:#ffffff14;border:1px solid #ff2e7e88;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:15px;border-radius:16px;cursor:pointer}
+.btn-sec:disabled{opacity:.45;cursor:not-allowed}
+.preview{position:relative;max-width:360px;margin:10px auto}
+.preview img,.preview video{width:100%;border-radius:16px;display:block;background:#00000055;max-height:480px;object-fit:contain}
+.play-preview{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:2px solid #ffffffaa;background:linear-gradient(135deg,#ff8a3dcc,#ff2e7ecc,#8b3dffcc);color:#fff;font-size:28px;cursor:pointer}
+.duracao{position:absolute;right:10px;bottom:10px;background:#000000b8;color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px}
+.meta-video{color:#cfc4e8;margin-top:-6px}
+.seletores{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:14px auto 0;text-align:left}
+.seletores label{color:#ffd7ea;font-weight:700;font-size:14px}
+.seletores select{display:block;width:100%;margin-top:6px;background:#2a0f45;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:13px;font:inherit;font-weight:700}
+.historico{max-width:620px;margin:26px auto 0;text-align:left;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:20px;padding:18px}
+.hist-topo{display:flex;justify-content:space-between;align-items:center}
+.hist-topo h2{margin:0;font-size:22px}
+.hist-topo button{background:none;border:1px solid #ffffff33;color:#ffd7ea;border-radius:99px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+#historico{list-style:none;margin:10px 0 0;padding:0}
+#historico li{display:flex;gap:10px;align-items:center;background:#ffffff10;border:1px solid #ffffff1a;border-radius:14px;padding:12px;margin:8px 0}
+#historico .hist-info{flex:1;min-width:0}
+#historico .hist-titulo{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#historico .hist-data{color:#bdb1d9;font-size:13px}
+#historico button{background:#ffffff1c;border:1px solid #ffffff2b;color:#fff;border-radius:99px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:linear-gradient(90deg,#ff8a3d,#ff2e7e,#8b3dff);color:#fff;font-weight:800;padding:14px 22px;border-radius:99px;box-shadow:0 10px 34px #00000088;max-width:92vw;text-align:center;animation:toast-sobe .3s ease}
+@keyframes toast-sobe{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}

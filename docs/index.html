@@ -64,17 +64,26 @@
       <button id="colar" type="button">Colar</button>
     </div>
     <button id="buscar" class="btn-grad" type="button">Buscar vídeo</button>
+    <div class="progresso" id="prog-buscar" hidden><div class="prog-topo"><span class="prog-etapa"></span><strong class="prog-pct">0%</strong></div><div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-fill"></div></div><small class="prog-detalhe"></small></div>
     <p id="status-baixar" class="status" role="status" aria-live="polite"></p>
 
     <div id="resultado" hidden>
-      <img id="miniatura" alt="Miniatura do vídeo encontrado" hidden>
+      <div class="preview" id="preview">
+        <img id="miniatura" alt="Miniatura do vídeo encontrado" hidden>
+        <video id="player" controls playsinline preload="metadata" hidden></video>
+        <button type="button" id="play-preview" class="play-preview" aria-label="Assistir prévia do vídeo">▶</button>
+        <span id="duracao-video" class="duracao" hidden></span>
+      </div>
       <p id="titulo-video"></p>
+      <p id="meta-video" class="meta-video"></p>
       <div class="qualidades" role="radiogroup" aria-label="Qualidade do download">
         <button type="button" class="q" data-q="480" role="radio" aria-checked="false">480p<small>Qualidade menor</small><small class="tam"></small></button>
         <button type="button" class="q sel" data-q="720" role="radio" aria-checked="true">720p HD ✓<small>Recomendado</small><small class="tam"></small></button>
         <button type="button" class="q" data-q="1080" role="radio" aria-checked="false">1080p 👑<small>Full HD</small><small class="tam"></small></button>
       </div>
       <button id="baixar" class="btn-grad" type="button">Baixar vídeo</button>
+      <button id="baixar-transcrever" class="btn-sec" type="button">🎙️ Baixar e transcrever</button>
+      <div class="progresso" id="prog-download" hidden><div class="prog-topo"><span class="prog-etapa"></span><strong class="prog-pct">0%</strong></div><div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-fill"></div></div><small class="prog-detalhe"></small></div>
     </div>
     <p class="nota">Use apenas links de conteúdos seus ou com permissão. Vídeos privados não baixam. No TikTok e no YouTube o arquivo vem da fonte direta, geralmente sem marca d'água.</p>
   </div>
@@ -83,16 +92,40 @@
     <label class="upload" for="arquivo">🎬 Escolher vídeo ou áudio do aparelho<small>MP4, MOV, MP3, WAV e outros • fica só no seu aparelho</small></label>
     <input id="arquivo" type="file" accept="video/*,audio/*" hidden>
     <p id="nome-arquivo" class="status"></p>
+    <div class="seletores">
+      <label>Idioma
+        <select id="idioma">
+          <option value="portuguese" selected>🇧🇷 Português</option>
+          <option value="english">🇺🇸 Inglês</option>
+          <option value="spanish">🇪🇸 Espanhol</option>
+          <option value="">🌐 Automático</option>
+        </select>
+      </label>
+      <label>Qualidade
+        <select id="qualidade-transcricao">
+          <option value="Xenova/whisper-tiny" selected>⚡ Rápido</option>
+          <option value="Xenova/whisper-base">⚖️ Equilibrado</option>
+        </select>
+      </label>
+    </div>
     <button id="transcrever" class="btn-grad" type="button" disabled>Transcrever para texto</button>
-    <div class="barra" hidden id="barra-wrap"><div id="barra"></div></div>
+    <div class="progresso" id="prog-transcrever" hidden><div class="prog-topo"><span class="prog-etapa"></span><strong class="prog-pct">0%</strong></div><div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-fill"></div></div><small class="prog-detalhe"></small></div>
     <p id="status-transcrever" class="status" role="status" aria-live="polite"></p>
     <textarea id="texto" rows="10" placeholder="A transcrição aparece aqui, com os horários…" hidden></textarea>
     <div class="acoes" id="acoes-texto" hidden>
       <button type="button" id="copiar">Copiar texto</button>
       <button type="button" id="baixar-txt">Baixar TXT</button>
+      <button type="button" id="baixar-pdf">Baixar PDF</button>
+      <button type="button" id="baixar-docx">Baixar DOCX</button>
       <button type="button" id="baixar-srt">Baixar SRT</button>
     </div>
     <p class="nota">Na primeira vez o navegador baixa o modelo de voz (cerca de 40 MB) e a transcrição é mais lenta que no app. Para vídeos longos e transcrição em segundo plano, use o <a href="https://github.com/welloliveiraoficial-cmyk/Vozly/releases/latest/download/Vozly.apk">app Android gratuito</a>.</p>
+  </div>
+
+  <div class="historico" id="historico-wrap" hidden>
+    <div class="hist-topo"><h2>🕘 Histórico</h2><button type="button" id="limpar-historico">Limpar</button></div>
+    <p class="nota">Salvo só neste navegador, igual ao histórico do app.</p>
+    <ul id="historico"></ul>
   </div>
 
   <p class="prefere">Prefere o app? <a href="https://github.com/welloliveiraoficial-cmyk/Vozly/releases/latest/download/Vozly.apk"><strong>Baixar Vozly para Android</strong></a> — mais rápido, com atualização automática.</p>
@@ -160,6 +193,7 @@
   <p class="nota">Privacidade: na transcrição, seus arquivos ficam só no seu aparelho. Ao baixar por link, o endereço colado é enviado ao serviço de resolução. Use apenas conteúdos seus ou com permissão. O Vozly não é afiliado ao TikTok, Instagram ou YouTube.</p>
   <p><a href="https://github.com/welloliveiraoficial-cmyk/Vozly/releases/latest/download/Vozly.apk">Baixar app Android</a> • <a href="https://github.com/welloliveiraoficial-cmyk/Vozly">GitHub do Vozly</a></p>
 </footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="app.js" defer></script>
 </body>
 </html>
